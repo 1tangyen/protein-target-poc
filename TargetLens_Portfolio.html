@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TargetLens v3.0 — 4-Dimension CAR-T Receptor Screening</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F5F8;
+      --bg-grad: radial-gradient(ellipse 80% 60% at 80% 0%, #EAE6F8 0%, #F5F5F8 70%);
+      --surface: #FFFFFF;
+      --surface-2: #F0EEF8;
+      --surface-3: #ECEAF5;
+      --border: #DDD9EC;
+      --nav: #6B5E9E;
+      --purple: #6B5E9E;
+      --purple-hover: #5B4F8E;
+      --purple-light: rgba(107,94,158,0.08);
+      --text-1: #1E1A38;
+      --text-2: #3A3360;
+      --text-3: #6A6090;
+      --text-4: #9A96B4;
+      --green: #1DB876;
+      --green-bg: rgba(29,184,118,0.08);
+      --green-border: rgba(29,184,118,0.25);
+      --amber: #D97706;
+      --amber-bg: rgba(217,119,6,0.07);
+      --amber-border: rgba(217,119,6,0.25);
+      --red: #DC2626;
+      --red-bg: rgba(220,38,38,0.06);
+      --red-border: rgba(220,38,38,0.2);
+      --sans: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg-grad); min-height: 100vh; color: var(--text-2); font-size: 14px; line-height: 1.6; }
+
+    nav { background: var(--nav); height: 52px; display: flex; align-items: center; padding: 0 2rem; gap: 1rem; position: sticky; top: 0; z-index: 100; }
+    .brand { font-weight: 700; font-size: 1rem; color: #fff; }
+    .brand-sep { color: rgba(255,255,255,0.35); }
+    .brand-sub { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+    .nav-tag { margin-left: auto; font-family: var(--mono); font-size: 0.68rem; color: rgba(255,255,255,0.6); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
+
+    /* Hero */
+    .hero { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
+    .hero-badge { font-family: var(--mono); font-size: 0.68rem; color: var(--purple); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-size: 1.75rem; font-weight: 700; color: var(--text-1); margin-bottom: 0.6rem; line-height: 1.25; }
+    .hero-sub { color: var(--text-3); max-width: 660px; line-height: 1.7; margin-bottom: 1.5rem; }
+    .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .meta-item { font-family: var(--mono); font-size: 0.7rem; color: var(--text-4); }
+    .meta-item span { color: var(--text-3); }
+
+    /* Key insight callout */
+    .insight { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--purple); border-radius: 12px; padding: 1.25rem 1.75rem; margin-bottom: 2.5rem; }
+    .insight-label { font-family: var(--mono); font-size: 0.65rem; color: var(--purple); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .insight p { color: var(--text-2); line-height: 1.75; }
+    .insight strong { color: var(--text-1); }
+
+    /* Stat grid */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--purple); border-radius: 12px; padding: 1.1rem 1.25rem; }
+    .stat-num { font-family: var(--mono); font-size: 1.6rem; font-weight: 500; color: var(--purple); }
+    .stat-label { font-size: 0.8rem; color: var(--text-2); font-weight: 500; margin-top: 0.2rem; }
+    .stat-sub { font-size: 0.68rem; color: var(--text-4); font-family: var(--mono); margin-top: 0.15rem; }
+
+    /* Section header */
+    .section-header { margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 1rem; }
+    .section-title { font-size: 1rem; font-weight: 700; color: var(--text-1); }
+    .section-note { font-size: 0.78rem; color: var(--text-4); font-style: italic; }
+    section { margin-bottom: 3rem; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; }
+    th { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); padding: 0.7rem 1rem; text-align: left; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.83rem; color: var(--text-3); }
+    tr:last-child td { border-bottom: none; }
+    td.strong { color: var(--text-1); font-weight: 500; }
+
+    /* Verdict badges */
+    .verdict { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--mono); font-size: 0.68rem; font-weight: 500; padding: 3px 8px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
+    .verdict.no-ai { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .verdict.ai-value { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .verdict.data-trap { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+    /* AI callout */
+    .ai-callout { background: var(--surface); border: 1px solid var(--amber-border); border-left: 3px solid var(--amber); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    .ai-callout-label { font-family: var(--mono); font-size: 0.65rem; color: var(--amber); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .ai-callout p { font-size: 0.83rem; color: var(--text-3); line-height: 1.65; }
+
+    /* Data gap callout */
+    .data-gap { background: var(--surface); border: 1px solid var(--red-border); border-left: 3px solid var(--red); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    .data-gap-label { font-family: var(--mono); font-size: 0.65rem; color: var(--red); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .data-gap p { font-size: 0.83rem; color: var(--text-3); line-height: 1.65; }
+
+    /* Architecture flow */
+    .arch-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .arch-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .arch-module { font-family: var(--mono); font-size: 0.78rem; color: var(--purple); font-weight: 500; width: 180px; flex-shrink: 0; padding-top: 0.1rem; }
+    .arch-title { font-size: 0.88rem; font-weight: 600; color: var(--text-1); margin-bottom: 0.25rem; }
+    .arch-desc { font-size: 0.8rem; color: var(--text-3); line-height: 1.55; }
+    .arch-badges { display: flex; gap: 0.4rem; margin-top: 0.35rem; flex-wrap: wrap; }
+    .arch-badge { font-family: var(--mono); font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; background: var(--purple-light); color: var(--purple); border: 1px solid var(--border); }
+    .arch-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+
+    /* Reference list */
+    .ref-list { list-style: none; }
+    .ref-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.8rem; color: var(--text-3); display: flex; gap: 0.75rem; align-items: baseline; }
+    .ref-list li:last-child { border-bottom: none; }
+    .ref-num { font-family: var(--mono); font-size: 0.68rem; color: var(--purple); width: 20px; flex-shrink: 0; }
+    .ref-list a { color: var(--purple); text-decoration: none; }
+    .ref-list a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 3rem; }
+    .footer-text { font-size: 0.75rem; color: var(--text-4); font-family: var(--mono); }
+    .footer-tagline { margin-top: 0.35rem; font-size: 0.78rem; color: var(--text-3); font-style: italic; }
+
+    @media (max-width: 768px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .arch-row { flex-direction: column; }
+      .arch-module { width: auto; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">protein-target-poc</span>
+  <span class="brand-sep">·</span>
+  <span class="brand-sub">TargetLens v3.0</span>
+  <span class="nav-tag">v3.0 · 4-Dimension CAR-T Screening</span>
+</nav>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-badge">TargetLens v3.0 · Portfolio Review</div>
+    <h1>Receptor Screening: Data Answers the Questions.<br>The LLM Writes the Summary.</h1>
+    <p class="hero-sub">
+      A 4-dimension framework for CAR-T drug delivery receptor selection.
+      Expression, internalization, shedding risk, and cross-species homology —
+      all from public databases. Every number has a source link.
+      AI is used in exactly 2 places, and both are labeled.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">Framework: <span>4-dimension (Expression · Internalization · Shedding · Homology)</span></div>
+      <div class="meta-item">Data sources: <span>HPA · CZ CELLxGENE · UniProt · Ensembl Compara</span></div>
+      <div class="meta-item">AI used: <span>2 of 15 requirements</span></div>
+      <div class="meta-item">Stack: <span>FastAPI · React · Python 3.11</span></div>
+    </div>
+  </header>
+
+  <!-- Core insight -->
+  <div class="insight">
+    <div class="insight-label">Core Principle</div>
+    <p>
+      The protein scientist's 4-dimension framework is already structured exactly right.
+      <strong>The numbers come from databases. The scores come from math.</strong>
+      The LLM does not generate a specificity ratio, a GO annotation, or a percent identity.
+      What it does in two specific places — reading UniProt function text to write a risk judgment,
+      and explaining why the top-ranked candidate leads — is the smallest possible AI footprint.
+      The rest is a query or a formula.
+    </p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--green)">12</div>
+      <div class="stat-label">Deterministic</div>
+      <div class="stat-sub">Database query + formula</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--amber)">2</div>
+      <div class="stat-label">AI adds value</div>
+      <div class="stat-sub">Text → narrative judgment</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--red)">1</div>
+      <div class="stat-label">Data gap</div>
+      <div class="stat-sub">Binding pocket needs PDB</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Public databases</div>
+      <div class="stat-sub">Free · REST · No auth</div>
+    </div>
+  </div>
+
+  <!-- Section: 4-Dimension Breakdown -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">4-Dimension Breakdown — What Needs AI, What Doesn't</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Requirement</th>
+          <th>What it actually is</th>
+          <th>Needs AI?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strong">Expression</td>
+          <td class="strong">Tissue specificity</td>
+          <td>HPA Search API returns "RNA tissue specific nTPM" dict — tissue names + nTPM values. Score from tissue count: 1-2 tissues = 0.95 (enriched).</td>
+          <td><span class="verdict no-ai">✓ Database query</span></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td class="strong">Cell-type gradient</td>
+          <td>CZ CELLxGENE WMG POST → mean expression per cell type across datasets. Target cell type fuzzy-matched. Ratio = target ÷ mean(others).</td>
+          <td><span class="verdict no-ai">✓ Calculation</span></td>
+        </tr>
+        <tr>
+          <td class="strong">Internalization</td>
+          <td class="strong">GO annotation check</td>
+          <td>UniProt uniProtKBCrossReferences[GO] → keyword filter ("endocyt", "clathrin", "lysosom"). Evidence code: IDA/IMP = confirmed (1.0), IEA = uncertain (0.5), none = not_found (0.0).</td>
+          <td><span class="verdict no-ai">✓ Database query + rule</span></td>
+        </tr>
+        <tr>
+          <td class="strong">Shedding Risk</td>
+          <td class="strong">PTM annotation + ECD size</td>
+          <td>UniProt PTM/FUNCTION comments → keyword match ("shed", "ADAM17", "ectodomain cleavage"). Topology features → ECD residue count. Score: confirmed=0.0 (bad), low_risk=0.9.</td>
+          <td><span class="verdict no-ai">✓ Database query</span></td>
+        </tr>
+        <tr>
+          <td class="strong">Homology</td>
+          <td class="strong">% identity per species</td>
+          <td>Ensembl Compara REST → ortholog % identity for Mouse, Rat, Cynomolgus, Rhesus. Parallel queries. Score = mean(identity/100).</td>
+          <td><span class="verdict no-ai">✓ Database query</span></td>
+        </tr>
+        <tr>
+          <td class="strong">Shedding Risk</td>
+          <td class="strong">Target Engagement Risk</td>
+          <td>UniProt FUNCTION annotation is fetched deterministically. Converting "this receptor regulates T-cell activation" → "blocking it causes X level of immune suppression risk" requires reading comprehension. Rules cannot capture this.</td>
+          <td><span class="verdict ai-value">⚠ AI adds value</span></td>
+        </tr>
+        <tr>
+          <td class="strong">Scoring</td>
+          <td class="strong">Top-N ranking narrative</td>
+          <td>All 4 dimension scores are computed deterministically. LLM receives only the numbers and writes 2-3 sentences explaining why the top candidate leads. No biological facts invented.</td>
+          <td><span class="verdict ai-value">⚠ AI adds value</span></td>
+        </tr>
+        <tr>
+          <td class="strong">Homology</td>
+          <td class="strong">Binding pocket conservation</td>
+          <td>Requires structural data (PDB coordinates) not uniformly available across all candidate receptors. ECD % identity used as proxy. Explicitly shown as data gap on UI.</td>
+          <td><span class="verdict data-trap">⚡ Data gap</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- AI callout -->
+    <div class="ai-callout">
+      <div class="ai-callout-label">⚠ AI-Generated — Where and Why</div>
+      <p>
+        AI is used in 2 places. Both are labeled on the UI with an amber callout.
+        <strong>Target Engagement Risk</strong>: the LLM reads UniProt function annotation (fetched deterministically) and writes a 1-sentence risk judgment. Input: text. Output: text. No numbers generated by AI.
+        <strong>Top-N narrative</strong>: the LLM receives all 4 dimension scores (all deterministic) and writes 2-3 sentences explaining the ranking. Input: numbers. Output: explanation.
+        No biological facts are generated by AI in either case.
+      </p>
+    </div>
+
+    <!-- Data gap -->
+    <div class="data-gap">
+      <div class="data-gap-label">⚡ Data Gap — Binding Pocket Conservation</div>
+      <p>
+        Binding pocket sequence conservation requires structural data (PDB) that is not uniformly available across all candidate receptors.
+        ECD % identity (from Ensembl Compara) is used as proxy for the homology score.
+        For confirmed top candidates, manual structural alignment in RCSB PDB is recommended.
+        This limitation is explicitly shown on the UI — not hidden.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section: Architecture -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">Module Architecture</span>
+      <span class="section-note">6 API endpoints, 4 external databases, 1 scoring formula</span>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-row">
+        <div class="arch-module">expression_hpa.py</div>
+        <div>
+          <div class="arch-title">Expression & Specificity</div>
+          <div class="arch-desc">
+            Gene symbol → Ensembl ID (MyGene.info) → HPA Search API (tissue nTPM dict, ~3KB) + CZ CELLxGENE WMG POST (per-cell-type mean expression, ~20KB).
+            Cell type fuzzy-matched via difflib. Score = tissue_score×0.4 + gradient_score×0.6.
+          </div>
+          <div class="arch-badges">
+            <span class="arch-badge">Human Protein Atlas</span>
+            <span class="arch-badge">CZ CELLxGENE WMG API</span>
+            <span class="arch-badge">MyGene.info</span>
+            <span class="arch-badge">No LLM</span>
+          </div>
+        </div>
+      </div>
+      <div class="arch-row">
+        <div class="arch-module">internalization.py</div>
+        <div>
+          <div class="arch-title">Receptor Internalization</div>
+          <div class="arch-desc">
+            UniProt entry JSON → uniProtKBCrossReferences[GO] → keyword filter (endocyt, clathrin, lysosom, multivesicular).
+            Evidence code IDA/IMP = confirmed (1.0), IEA = uncertain (0.5), none = not_found (0.0).
+            PubMed fallback link always included.
+          </div>
+          <div class="arch-badges">
+            <span class="arch-badge">UniProt REST</span>
+            <span class="arch-badge">GO Evidence Codes</span>
+            <span class="arch-badge">No LLM</span>
+          </div>
+        </div>
+      </div>
+      <div class="arch-row">
+        <div class="arch-module">shedding.py</div>
+        <div>
+          <div class="arch-title">Ectodomain Shedding Risk</div>
+          <div class="arch-desc">
+            UniProt PTM/FUNCTION comments → keyword match (shed, ADAM17, ectodomain cleavage).
+            Topology features → ECD residue count. ECD &gt; 100aa = drug sink risk warning.
+            Note: MEROPS is offline (HTTP 410) — UniProt PTM is current standard.
+          </div>
+          <div class="arch-badges">
+            <span class="arch-badge">UniProt PTM</span>
+            <span class="arch-badge">Topology features</span>
+            <span class="arch-badge">No LLM</span>
+            <span class="arch-badge">MEROPS offline</span>
+          </div>
+        </div>
+      </div>
+      <div class="arch-row">
+        <div class="arch-module">homology.py</div>
+        <div>
+          <div class="arch-title">Cross-Species Homology</div>
+          <div class="arch-desc">
+            Ensembl Compara REST → % sequence identity for Mouse, Rat, Cynomolgus (standard IND NHP), Rhesus.
+            4 species queried in parallel. Species not found → BLAST link pre-filled.
+            Score = mean(identity/100). Note: OrthoDB REST does not return % identity.
+          </div>
+          <div class="arch-badges">
+            <span class="arch-badge">Ensembl Compara</span>
+            <span class="arch-badge">ICH S6(R1) species</span>
+            <span class="arch-badge">Parallel queries</span>
+            <span class="arch-badge">No LLM</span>
+          </div>
+        </div>
+      </div>
+      <div class="arch-row">
+        <div class="arch-module">scoring_engine.py</div>
+        <div>
+          <div class="arch-title">Weighted Score + Batch Ranking</div>
+          <div class="arch-desc">
+            score = E×0.35 + I×0.25 + S×0.20 + H×0.20. Weights validated to sum 1.0.
+            Scientist-adjustable via Settings panel in UI.
+            Batch: all 4 dimensions in parallel per gene, ranked by total.
+            Top-3 narrative: LLM receives only scores, writes 2-sentence explanation.
+          </div>
+          <div class="arch-badges">
+            <span class="arch-badge">Deterministic formula</span>
+            <span class="arch-badge">Adjustable weights</span>
+            <span class="arch-badge">LLM: narrative only (labeled)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section: Live Results -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">Sample Results — Verified Against Live APIs</span>
+      <span class="section-note">All values from real database queries, not fixtures</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Gene</th>
+          <th>Expression Score</th>
+          <th>Internalization</th>
+          <th>Shedding</th>
+          <th>Homology (mean %)</th>
+          <th>Weighted Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strong">BCMA</td>
+          <td>— (cell type dependent)</td>
+          <td><span class="verdict no-ai">not_found / 0.0</span><br><small style="color:var(--text-4)">No GO annotation · PubMed ↗</small></td>
+          <td><span class="verdict no-ai">low_risk / 0.9</span><br><small style="color:var(--text-4)">ECD 53aa — small</small></td>
+          <td>82.6% (3/4 species)<br><small style="color:var(--text-4)">Rat: not found → BLAST ↗</small></td>
+          <td>0.345</td>
+        </tr>
+        <tr>
+          <td class="strong">HER2</td>
+          <td>— (cell type dependent)</td>
+          <td><span class="verdict no-ai">confirmed / 1.0</span><br><small style="color:var(--text-4)">IDA · multivesicular body</small></td>
+          <td><span class="verdict ai-value">unknown / 0.5</span><br><small style="color:var(--text-4)">ECD 629aa ⚠ drug sink risk</small></td>
+          <td>89.5% (4/4 species)<br><small style="color:var(--text-4)">Cyno: 98.2%</small></td>
+          <td>0.279</td>
+        </tr>
+        <tr>
+          <td class="strong">CD19</td>
+          <td>0.41 / B cell</td>
+          <td><span class="verdict no-ai">not_found / 0.0</span><br><small style="color:var(--text-4)">No GO annotation · PubMed ↗</small></td>
+          <td><span class="verdict ai-value">unknown / 0.5</span><br><small style="color:var(--text-4)">ECD 271aa</small></td>
+          <td>77.2% (4/4 species)<br><small style="color:var(--text-4)">Cyno: 91.7%, Mouse: 66.4%</small></td>
+          <td>0.254</td>
+        </tr>
+        <tr>
+          <td class="strong">EGFR</td>
+          <td>— (cell type dependent)</td>
+          <td><span class="verdict no-ai">confirmed / 1.0</span><br><small style="color:var(--text-4)">IDA · clathrin vesicle (TAS:Reactome)</small></td>
+          <td><span class="verdict ai-value">unknown / 0.5</span><br><small style="color:var(--text-4)">ECD 620aa</small></td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="strong">TP53</td>
+          <td>0.07 / tumor cell</td>
+          <td><span class="verdict no-ai">not_found / 0.0</span><br><small style="color:var(--text-4)">Intracellular — expected</small></td>
+          <td><span class="verdict no-ai">low_risk / 0.9</span><br><small style="color:var(--text-4)">No ECD (nuclear protein)</small></td>
+          <td>—</td>
+          <td>0.269</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:0.78rem; color:var(--text-4); margin-top:-1rem; margin-bottom:2rem;">
+      Internalization score 0.0 for CD19/BCMA does not mean they don't internalize — it means no GO annotation exists in UniProt. The PubMed link is provided for manual verification. This is the honest behavior: report what the database says, not what the LLM guesses.
+    </p>
+  </section>
+
+  <!-- Section: How to Run -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">How to Run</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Step</th><th>Command</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strong">1. Start Forge (Python API)</td>
+          <td style="font-family:var(--mono); font-size:0.78rem; color:var(--text-1)">
+            conda activate targetlens<br>
+            SKIP_SSL_VERIFY=true python -m uvicorn services.forge.main:app --port 8001 --reload --app-dir .
+          </td>
+        </tr>
+        <tr>
+          <td class="strong">2. Start React UI</td>
+          <td style="font-family:var(--mono); font-size:0.78rem; color:var(--text-1)">pnpm run dev:web → http://localhost:5173</td>
+        </tr>
+        <tr>
+          <td class="strong">3. Test screening endpoint</td>
+          <td style="font-family:var(--mono); font-size:0.78rem; color:var(--text-1)">
+            curl -X POST http://localhost:8001/screening/score \<br>
+            &nbsp;&nbsp;-H "Content-Type: application/json" \<br>
+            &nbsp;&nbsp;-d '{"gene":"CD19","cell_type":"B cell"}'
+          </td>
+        </tr>
+        <tr>
+          <td class="strong">4. Batch ranking</td>
+          <td style="font-family:var(--mono); font-size:0.78rem; color:var(--text-1)">
+            curl -X POST http://localhost:8001/screening/batch \<br>
+            &nbsp;&nbsp;-d '{"genes":["CD19","BCMA","HER2","TP53"],"cell_type":"B cell"}'
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section: References -->
+  <section>
+    <div class="section-header">
+      <span class="section-title">Scientific References</span>
+      <span class="section-note">Framework derived from published CAR-T and ADC target selection literature</span>
+    </div>
+    <ul class="ref-list">
+      <li><span class="ref-num">1</span>Uhlén M et al. "Tissue-based map of the human proteome." <em>Science</em> 2015;347:1260419. <a href="https://doi.org/10.1126/science.1260419" target="_blank">DOI ↗</a></li>
+      <li><span class="ref-num">2</span>Karlsson M et al. "A single–cell type transcriptomics map of human tissues." <em>Sci Adv</em> 2021;7:eabh2169. <a href="https://doi.org/10.1126/sciadv.abh2169" target="_blank">DOI ↗</a></li>
+      <li><span class="ref-num">3</span>June CH, Sadelain M. "Chimeric Antigen Receptor Therapy." <em>N Engl J Med</em> 2018;379:64-73. <a href="https://doi.org/10.1056/NEJMra1706169" target="_blank">DOI ↗</a></li>
+      <li><span class="ref-num">4</span>Ducry L, Stump B. "Antibody-drug conjugates: linking cytotoxic payloads to monoclonal antibodies." <em>Bioconjug Chem</em> 2010;21:5-13. <a href="https://doi.org/10.1021/bc9002019" target="_blank">DOI ↗</a></li>
+      <li><span class="ref-num">5</span>Casi G, Neri D. "Antibody-drug conjugates: basic concepts, examples and future perspectives." <em>J Control Release</em> 2012;161:422-8. <a href="https://pubmed.ncbi.nlm.nih.gov/22306430/" target="_blank">PMID 22306430 ↗</a></li>
+      <li><span class="ref-num">6</span>Black RA et al. "A metalloproteinase disintegrin that releases tumour-necrosis factor-alpha from cells." <em>Nature</em> 1997;385:729-33. <a href="https://doi.org/10.1038/385729a0" target="_blank">DOI ↗</a></li>
+      <li><span class="ref-num">7</span>Sterner RC, Sterner RM. "CAR-T cell therapy: current limitations and potential strategies." <em>Blood Cancer J</em> 2021;11:69. <a href="https://doi.org/10.1038/s41408-021-00459-7" target="_blank">DOI ↗</a></li>
+      <li><span class="ref-num">8</span>ICH S6(R1). "Preclinical Safety Evaluation of Biotechnology-Derived Pharmaceuticals." EMA/CPMP/ICH/302/95, 2011. <a href="https://www.ema.europa.eu/en/ich-s6-r1-preclinical-safety-evaluation-biotechnology-derived-pharmaceuticals" target="_blank">EMA ↗</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="footer-text">protein-target-poc · TargetLens v3.0 · Ying Tang · 2026</p>
+    <p class="footer-tagline">The database answers the question. The formula produces the score. The LLM writes the sentence.</p>
+  </footer>
+
+</div>
+</body>
+</html>

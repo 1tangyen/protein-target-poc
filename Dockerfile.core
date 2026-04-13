@@ -1,0 +1,23 @@
+FROM node:20-slim
+
+# Install build essentials for native modules (sqlite3)
+RUN apt-get update && apt-get install -y \
+    python3 \
+    make \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+RUN npm install -g tsx typescript @types/node
+
+COPY src/ ./src/
+COPY data/ ./data/
+
+# Ensure state directory exists for SQLite
+RUN mkdir -p /app/state
+
+CMD ["tsx", "src/server/index.ts"]

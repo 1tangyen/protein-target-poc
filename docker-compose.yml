@@ -1,0 +1,51 @@
+services:
+  forge:
+    build:
+      context: ./services/forge
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - workspace:/workspace
+      - ./data:/app/data
+      - ./services/forge:/app
+    networks:
+      - targetlens_net
+
+  core:
+    build:
+      context: .
+      dockerfile: Dockerfile.core
+    ports:
+      - "3001:3001"
+    volumes:
+      - targetlens_state_vol:/app/state
+      - workspace:/workspace
+      - ./data:/app/data
+    networks:
+      - targetlens_net
+
+  lens:
+    build:
+      context: .
+      dockerfile: Dockerfile.lens
+    ports:
+      - "3000:80"
+    networks:
+      - targetlens_net
+
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   networks:
+  #     - targetlens_net
+
+volumes:
+  targetlens_state_vol:
+  workspace:
+
+networks:
+  targetlens_net:

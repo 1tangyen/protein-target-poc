@@ -1,0 +1,11 @@
+{
+  "antigen_family": "CD antigens",
+  "candidates": ["CD19", "CD22", "BCMA", "CD38", "CD138"],
+  "matrix": {
+    "CD19": { "safety": 0.88, "efficacy": 0.92, "stability": 0.79, "logic_gate": 0.71 },
+    "CD22": { "safety": 0.81, "efficacy": 0.85, "stability": 0.82, "logic_gate": 0.68 },
+    "BCMA": { "safety": 0.76, "efficacy": 0.89, "stability": 0.85, "logic_gate": 0.65 },
+    "CD38": { "safety": 0.65, "efficacy": 0.78, "stability": 0.70, "logic_gate": 0.60 },
+    "CD138": { "safety": 0.60, "efficacy": 0.72, "stability": 0.68, "logic_gate": 0.55 }
+  }
+}

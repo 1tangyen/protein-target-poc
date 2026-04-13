@@ -1,0 +1,44 @@
+{
+  "name": "protein-target-poc",
+  "version": "1.0.0",
+  "description": "Mechanical RAG for Protein Target Strategic Analysis - VoxelNoir Edition",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "dev:server": "tsx watch src/server/index.ts",
+    "dev:web": "vite src/web",
+    "build": "tsc && vite build src/web",
+    "start": "node dist/server/index.js"
+  },
+  "keywords": [
+    "protein",
+    "mcp",
+    "rag",
+    "drug-discovery",
+    "voxelnoir"
+  ],
+  "author": "Ying Tang (Visual Architect)",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.6.0",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.344.0",
+    "molstar": "^5.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/react": "^18.2.61",
+    "@types/react-dom": "^18.2.19",
+    "@types/sqlite3": "*",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.18",
+    "postcss": "^8.4.35",
+    "sass-embedded": "^1.98.0",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.4"
+  },
+  "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319"
+}

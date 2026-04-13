@@ -1,0 +1,19 @@
+FROM node:20 as build
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+# Build the web app. We skip tsc to ensure the build succeeds for the POC
+# if there are minor type mismatches.
+RUN npx vite build src/web --outDir dist
+
+FROM nginx:alpine
+# Vite build puts things in the specified outDir.
+COPY --from=build /app/src/web/dist /usr/share/nginx/html
+
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

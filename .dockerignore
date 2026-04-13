@@ -1,0 +1,8 @@
+node_modules
+.git
+.DS_Store
+dist
+*.log
+docker-compose.yml
+Dockerfile.*
+.gitignore

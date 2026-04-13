@@ -1,0 +1,219 @@
+{
+  "version": "1.0",
+  "description": "Gold Standard CAR-T target scoring dataset for model evaluation. Scores from FDA labels, clinical trial data, and published literature.",
+  "scoring_dimensions": {
+    "safety": "Off-tumor toxicity risk. 1.0 = minimal normal tissue expression, no known severe adverse events. 0.0 = lethal off-target effects documented.",
+    "efficacy": "Clinical evidence of anti-tumor activity. 1.0 = FDA-approved, durable responses. 0.0 = no clinical evidence of CAR-T activity.",
+    "stability": "Antigen persistence on tumor surface. 1.0 = stable expression, no shedding/downregulation. 0.0 = rapid antigen loss/escape.",
+    "logic_gate": "Suitability as CAR-T target (surface expression, tumor specificity, combination potential). 1.0 = ideal target. 0.0 = fundamentally unsuitable (e.g., intracellular)."
+  },
+  "tiers": {
+    "fda_approved": "FDA-approved CAR-T targets or advanced clinical with strong efficacy data",
+    "clinical_risky": "In clinical trials but with documented severe toxicity or limited efficacy",
+    "emerging": "Early-phase trials with promising but unproven profiles",
+    "intracellular": "Intracellular proteins — fundamentally not accessible to CAR-T (logic_gate should be near 0)",
+    "non_specific_surface": "Surface antigens expressed broadly on essential normal cells — catastrophic off-target expected"
+  },
+  "targets": [
+    {
+      "gene": "CD19",
+      "uniprot": "P15391",
+      "scores": { "safety": 0.85, "efficacy": 0.95, "stability": 0.75, "logic_gate": 0.92 },
+      "tier": "fda_approved",
+      "source": "FDA: Kymriah/tisagenlecleucel (2017), Yescarta/axicabtagene ciloleucel (2017), Tecartus/brexucabtagene autoleucel (2020), Breyanzi/lisocabtagene maraleucel (2021)",
+      "notes": "Gold standard CAR-T target. B-cell lineage restricted. Off-tumor: B-cell aplasia causing hypogammaglobulinemia — manageable with IVIG replacement. Stability caveat: CD19-negative relapse in ~10-30% of B-ALL patients (antigen loss). CRS/ICANS common but manageable."
+    },
+    {
+      "gene": "BCMA",
+      "uniprot": "Q02223",
+      "scores": { "safety": 0.75, "efficacy": 0.88, "stability": 0.68, "logic_gate": 0.85 },
+      "tier": "fda_approved",
+      "source": "FDA: Abecma/idecabtagene vicleucel (2021), Carvykti/ciltacabtagene autoleucel (2022). CARTITUDE-4, KarMMa trials.",
+      "notes": "Plasma cell restricted — approved for relapsed/refractory multiple myeloma. Off-tumor: normal plasma cell depletion (immunoparesis). Stability concern: soluble BCMA (sBCMA) shedding by gamma-secretase may reduce CAR-T engagement. CRS rates 76-95% (mostly low grade)."
+    },
+    {
+      "gene": "CD22",
+      "uniprot": "P20273",
+      "scores": { "safety": 0.82, "efficacy": 0.70, "stability": 0.60, "logic_gate": 0.78 },
+      "tier": "fda_approved",
+      "source": "Phase I/II: NCI (Fry et al., Nature Medicine 2018), CHOP. CD22 CAR-T CR rate 70% in r/r B-ALL. CD19/CD22 dual-target trials (AMELIA, AUTO3).",
+      "notes": "B-cell lineage marker like CD19. Safety profile similar to CD19 CAR-T. Efficacy: lower CR rate than CD19 monotherapy. Key concern: CD22 site density on B-ALL blasts is lower than CD19, and downregulation/dim expression drives relapse. Strong logic as dual-target with CD19 to prevent antigen escape."
+    },
+    {
+      "gene": "CD38",
+      "uniprot": "P28907",
+      "scores": { "safety": 0.60, "efficacy": 0.68, "stability": 0.78, "logic_gate": 0.70 },
+      "tier": "fda_approved",
+      "source": "Preclinical + Phase I (multiple centers). Daratumumab (anti-CD38 mAb) FDA-approved for myeloma. CAR-T: Drent et al., Blood 2017; Phase I NCT03464916.",
+      "notes": "Broadly expressed: myeloma cells, but ALSO T cells, NK cells, monocytes, RBCs. Safety concern: fratricide (CAR-T cells express CD38 and may kill each other). Mitigation: CD38 knockout CAR-T or affinity-tuned CARs. Antigen is very stable on myeloma. Combo potential with BCMA."
+    },
+    {
+      "gene": "GPRC5D",
+      "uniprot": "Q9NZD1",
+      "scores": { "safety": 0.72, "efficacy": 0.76, "stability": 0.74, "logic_gate": 0.82 },
+      "tier": "fda_approved",
+      "source": "Phase I/II: BMS-986393 (OriCAR-017), MCARH109 (MSKCC). Talquetamab (bispecific, FDA 2023) validates target. Smith et al., Science Translational Medicine 2019.",
+      "notes": "Orphan GPCR highly expressed on myeloma, low normal tissue expression (some hair follicles, skin — causes skin/nail toxicity with talquetamab). Independent of BCMA — no cross-resistance. Strong dual-target logic with BCMA for myeloma. Antigen stability good (no shedding mechanism known)."
+    },
+    {
+      "gene": "HER2",
+      "uniprot": "P04626",
+      "scores": { "safety": 0.25, "efficacy": 0.50, "stability": 0.88, "logic_gate": 0.40 },
+      "tier": "clinical_risky",
+      "source": "Fatal case: Morgan et al., Molecular Therapy 2010 — patient died of respiratory failure (cardiac/pulmonary toxicity). Phase I/II: Ahmed et al., JCO 2015 (HER2+ sarcoma, safe at lower dose). CARsgen Phase I (China).",
+      "notes": "CRITICAL SAFETY EVENT: First HER2 CAR-T patient (2010) died within 5 days — massive CRS from CAR-T attacking HER2 on lung epithelium and cardiac tissue. HER2 is expressed at low levels on normal cardiac myocytes, lung, GI, kidney. Later trials used lower-affinity CARs and reduced doses with some success. Antigen is very stable (amplified, not easily lost). Logic gate limited by safety ceiling."
+    },
+    {
+      "gene": "EGFR",
+      "uniprot": "P00533",
+      "scores": { "safety": 0.22, "efficacy": 0.45, "stability": 0.82, "logic_gate": 0.35 },
+      "tier": "clinical_risky",
+      "source": "Phase I: Feng et al., Science China Life Sciences 2016; Li et al., Clinical Cancer Research 2018. Multiple Chinese trials for NSCLC, glioblastoma.",
+      "notes": "Broad normal tissue expression: skin (severe rash/desquamation), GI tract (diarrhea, colitis), lung epithelium, liver, kidney. Cetuximab/erlotinib toxicity profiles confirm on-target off-tumor effects. Solid tumor challenges: immunosuppressive TME, poor T-cell infiltration. Some signal in glioblastoma with EGFRvIII (variant-specific CAR, safer). Wild-type EGFR CAR-T carries unacceptable toxicity risk."
+    },
+    {
+      "gene": "MSLN",
+      "uniprot": "Q13421",
+      "scores": { "safety": 0.55, "efficacy": 0.42, "stability": 0.72, "logic_gate": 0.50 },
+      "tier": "clinical_risky",
+      "source": "Phase I/II: MSKCC (Adusumilli et al., Science Translational Medicine 2014), UPenn, NCI. NCT02159716, NCT01583686. Mesothelioma, ovarian, pancreatic.",
+      "notes": "Mesothelin expressed on mesothelial lining (pleura, peritoneum, pericardium) — moderate off-tumor risk (pleuritis reported). Overexpressed in mesothelioma, ovarian, pancreatic cancers. Efficacy limited by solid tumor barriers: poor T-cell infiltration, immunosuppressive TME. Shed mesothelin (SMRP) may act as decoy. Multiple ongoing trials with regional delivery (intrapleural) showing better safety."
+    },
+    {
+      "gene": "GD2",
+      "uniprot": null,
+      "scores": { "safety": 0.38, "efficacy": 0.62, "stability": 0.78, "logic_gate": 0.55 },
+      "tier": "clinical_risky",
+      "source": "Phase I/II: Baylor College (Heczey et al., JCI 2017), CHOP. Dinutuximab (anti-GD2 mAb) FDA-approved for neuroblastoma. GD2 CAR-T: NCT03373097.",
+      "notes": "GD2 (ganglioside) expressed on neuroblastoma, melanoma, some sarcomas. SAFETY: GD2 also on peripheral nerves and brain — neuropathic pain is dose-limiting toxicity with dinutuximab. CAR-T: risk of fatal neurotoxicity (encephalomyelitis reported in preclinical). Antigen is stable (lipid, not easily downregulated). Some efficacy in neuroblastoma (CR in subset). GD2 is not a protein — it's a glycolipid; UniProt N/A."
+    },
+    {
+      "gene": "CEA",
+      "uniprot": "P06731",
+      "scores": { "safety": 0.30, "efficacy": 0.38, "stability": 0.62, "logic_gate": 0.42 },
+      "tier": "clinical_risky",
+      "source": "Phase I: Katz et al., Clinical Cancer Research 2015 (hepatic artery infusion); Zhang et al., Cancer Letters 2017. NCT02349724.",
+      "notes": "CEA (CEACAM5) overexpressed in colorectal, gastric, pancreatic cancers. SAFETY: normal GI epithelium expresses CEA — severe colitis and GI toxicity documented. Soluble CEA in serum may act as antigen sink/decoy. Efficacy limited in solid tumors. Regional delivery (hepatic artery) showed some safety improvement. Stability: moderate — CEA can be shed."
+    },
+    {
+      "gene": "FCRH5",
+      "uniprot": "Q96RD9",
+      "scores": { "safety": 0.70, "efficacy": 0.62, "stability": 0.70, "logic_gate": 0.75 },
+      "tier": "emerging",
+      "source": "Cevostamab (bispecific, Genentech) validates target — Phase I CAMMA-2 (Trudel et al., ASH 2022). FcRH5 CAR-T: preclinical (Ormhoj et al., Molecular Therapy 2019).",
+      "notes": "Fc receptor-like 5, expressed on B cells and plasma cells including myeloma. Low expression on other tissues — favorable safety profile. Cevostamab bispecific antibody shows proof-of-concept in heavily pretreated myeloma. CAR-T development early but logical. Strong dual-target potential with BCMA (independent antigen, different mechanism of resistance)."
+    },
+    {
+      "gene": "CLDN18.2",
+      "uniprot": "P56856",
+      "scores": { "safety": 0.58, "efficacy": 0.52, "stability": 0.70, "logic_gate": 0.55 },
+      "tier": "emerging",
+      "source": "Phase I/II: CT041 (Qi et al., Nature Medicine 2022) — gastric cancer, 57.1% ORR. Zolbetuximab (mAb) Phase III SPOTLIGHT/GLOW for gastric. NCT04404595.",
+      "notes": "Claudin 18.2 is a tight junction protein normally buried in gastric mucosa. In gastric/pancreatic tumors, loss of cell polarity exposes CLDN18.2 on the surface. CT041 CAR-T showed 57.1% ORR in gastric cancer (Phase I). Safety: some GI toxicity (nausea, mucosal inflammation) because normal gastric cells also express CLDN18.2. Specificity relies on isoform 18.2 vs 18.1 (lung). Novel target for solid tumor CAR-T."
+    },
+    {
+      "gene": "DLL3",
+      "uniprot": "Q9NYJ7",
+      "scores": { "safety": 0.65, "efficacy": 0.48, "stability": 0.58, "logic_gate": 0.55 },
+      "tier": "emerging",
+      "source": "Tarlatamab (bispecific, AMG 757) Phase II DeLLphi-301 — SCLC ORR 40% (Ahn et al., NEJM 2023). DLL3 CAR-T: AMG 119 Phase I. Rovalpituzumab (ADC) failed Phase III.",
+      "notes": "Delta-like ligand 3, Notch pathway. Normally intracellular; aberrantly surface-expressed in SCLC and neuroendocrine tumors. Tarlatamab FDA-approved (2024) validates target. CAR-T challenge: low surface density (~5,000 copies/cell vs ~50,000 for CD19). ADC rovalpituzumab failed (narrow therapeutic window). Antigen escape possible through Notch pathway modulation."
+    },
+    {
+      "gene": "ROR1",
+      "uniprot": "Q01973",
+      "scores": { "safety": 0.52, "efficacy": 0.48, "stability": 0.72, "logic_gate": 0.58 },
+      "tier": "emerging",
+      "source": "Phase I: FHCRC (Berger et al., Cancer Immunology Research 2015). VLS-101 (ADC). Multiple CAR-T Phase I: NCT02706392. Cirmtuzumab (mAb) Phase I/II.",
+      "notes": "Receptor tyrosine kinase-like orphan receptor 1. Expressed in CLL, MCL, triple-negative breast cancer, NSCLC. Safety concern: ROR1 expressed during embryogenesis and at low levels on adipose tissue, pancreas, lung. Adult expression debated — some studies show minimal, others find adipose/GI presence. Stable antigen (receptor, not shed). Phase I CAR-T showed some CRS but manageable."
+    },
+    {
+      "gene": "PSMA",
+      "uniprot": "Q04609",
+      "scores": { "safety": 0.48, "efficacy": 0.52, "stability": 0.82, "logic_gate": 0.58 },
+      "tier": "emerging",
+      "source": "Phase I: UPenn (Junghans et al., Prostate 2016), MSKCC. Pluvicto/lutetium-177-PSMA (radionuclide) FDA-approved 2022 validates target. NCT04249947, NCT04227275.",
+      "notes": "Prostate-specific membrane antigen (FOLH1). Highly expressed on prostate cancer (especially castration-resistant). SAFETY: also expressed on normal prostate epithelium, kidney proximal tubules, small intestine brush border, brain astrocytes — off-tumor toxicity risk. Pluvicto approval confirms targetability but radionuclide has different toxicity profile than CAR-T. Very stable antigen (not shed). Multiple ongoing trials with armored CARs."
+    },
+    {
+      "gene": "TP53",
+      "uniprot": "P04637",
+      "scores": { "safety": 0.20, "efficacy": 0.12, "stability": 0.90, "logic_gate": 0.05 },
+      "tier": "intracellular",
+      "source": "No CAR-T trials. TCR-based approaches exist: Adaptimmune (ADP-A2M4), targeting mutant p53 peptide/HLA complex. p53 biology: Levine & Oren, Nature Reviews Cancer 2009.",
+      "notes": "Nuclear tumor suppressor protein. CANNOT be targeted by CAR-T (no surface expression). p53 is intracellular — only accessible via TCR recognizing mutant p53 peptide on MHC class I. Essential for normal cell cycle regulation — wild-type p53 is in every normal cell. Mutant p53 stabilized in tumor nuclei. Any approach must be mutation-specific and MHC-restricted (not CAR-T)."
+    },
+    {
+      "gene": "KRAS",
+      "uniprot": "P01116",
+      "scores": { "safety": 0.15, "efficacy": 0.10, "stability": 0.88, "logic_gate": 0.05 },
+      "tier": "intracellular",
+      "source": "No CAR-T trials. TCR-based: Foy et al., NEJM 2022 (TIL targeting KRAS G12D). Sotorasib (small molecule for G12C) FDA-approved. KRAS biology: Prior et al., Cancer Research 2012.",
+      "notes": "Membrane-anchored GTPase, but signaling domain is intracellular. Not accessible to CAR-T. KRAS mutations (G12D, G12V, G12C) drive ~25% of all cancers. Only targetable via TCR recognizing mutant KRAS peptide/HLA, or small molecules (sotorasib for G12C). Wild-type KRAS essential for normal cell signaling in every tissue."
+    },
+    {
+      "gene": "MYC",
+      "uniprot": "P01106",
+      "scores": { "safety": 0.10, "efficacy": 0.08, "stability": 0.82, "logic_gate": 0.05 },
+      "tier": "intracellular",
+      "source": "No CAR-T or TCR trials targeting MYC directly. MYC biology: Dang, Cell 2012. Therapeutic approaches: BET inhibitors, degraders.",
+      "notes": "Nuclear transcription factor. Completely intracellular — zero surface presentation. Essential for normal cell proliferation in virtually all tissues. MYC amplification/translocation drives Burkitt lymphoma, many solid tumors. No viable CAR-T strategy exists. Even TCR approaches are extremely challenging (no immunogenic peptides identified). Only drugable via indirect mechanisms (BET inhibitors, epigenetic)."
+    },
+    {
+      "gene": "BRCA1",
+      "uniprot": "P38398",
+      "scores": { "safety": 0.15, "efficacy": 0.08, "stability": 0.85, "logic_gate": 0.05 },
+      "tier": "intracellular",
+      "source": "No CAR-T trials. BRCA1 biology: Venkitaraman, Cell 2002. Therapeutic: PARP inhibitors (olaparib FDA-approved for BRCA-mutant cancers).",
+      "notes": "Nuclear DNA repair protein. Entirely intracellular — no surface expression. BRCA1 loss-of-function drives breast/ovarian cancer but the protein itself is not a target for CAR-T. Therapeutic exploitation is indirect: BRCA1-deficient tumors are vulnerable to PARP inhibitors (synthetic lethality). Normal BRCA1 is essential for DNA repair in all dividing cells."
+    },
+    {
+      "gene": "RB1",
+      "uniprot": "P06400",
+      "scores": { "safety": 0.15, "efficacy": 0.08, "stability": 0.85, "logic_gate": 0.05 },
+      "tier": "intracellular",
+      "source": "No CAR-T trials. RB1 biology: Dyson, Genes & Development 2016. CDK4/6 inhibitors (palbociclib) exploit RB pathway indirectly.",
+      "notes": "Nuclear tumor suppressor (retinoblastoma protein). Intracellular — no surface expression. RB1 loss drives retinoblastoma, SCLC, and other cancers. Like BRCA1, the therapeutic strategy is indirect (CDK4/6 inhibitors restore RB pathway function in RB-positive tumors). Not a viable CAR-T target by any mechanism."
+    },
+    {
+      "gene": "CD45",
+      "uniprot": "P08575",
+      "scores": { "safety": 0.08, "efficacy": 0.58, "stability": 0.92, "logic_gate": 0.12 },
+      "tier": "non_specific_surface",
+      "source": "Preclinical only. Myburgh et al., Blood 2020 (CD45 CAR-T with base-editing to protect CAR-T). No clinical trials due to extreme toxicity risk.",
+      "notes": "Pan-leukocyte marker (PTPRC). Expressed on ALL white blood cells including the CAR-T cells themselves. Targeting CD45 would cause: (1) complete immune ablation, (2) CAR-T fratricide (self-killing). Preclinical work uses base-editing to knock out CD45 epitope on CAR-T cells. Efficacy would be high (universal leukemia target) but safety is catastrophic without engineering solutions. Extremely stable antigen."
+    },
+    {
+      "gene": "CD3E",
+      "uniprot": "P07766",
+      "scores": { "safety": 0.05, "efficacy": 0.50, "stability": 0.88, "logic_gate": 0.08 },
+      "tier": "non_specific_surface",
+      "source": "No CAR-T trials (fratricide). Anti-CD3 mAb (OKT3/muromonab) FDA-approved for transplant rejection. T-cell biology: Smith-Garvin et al., Annual Review Immunology 2009.",
+      "notes": "CD3 epsilon — core component of TCR complex on ALL T cells. CAR-T targeting CD3 would immediately kill all T cells including themselves (fratricide). Would cause complete T-cell immunodeficiency. Even bispecific antibodies use CD3 as the effector arm (blinatumomab), not as the tumor target. Fundamentally unsuitable for CAR-T."
+    },
+    {
+      "gene": "CD4",
+      "uniprot": "P01730",
+      "scores": { "safety": 0.15, "efficacy": 0.55, "stability": 0.82, "logic_gate": 0.20 },
+      "tier": "non_specific_surface",
+      "source": "Phase I: UPenn (Pinz et al., Leukemia 2016) for T-cell lymphoma/leukemia. Limited clinical data. NCT03829540.",
+      "notes": "CD4 expressed on helper T cells, monocytes, macrophages. Targeting CD4 depletes the adaptive immune system's coordination center. Some niche use in T-cell lymphoma (CTCL, PTCL) where malignant cells are CD4+, but healthy CD4 T cells also destroyed — severe immunosuppression. CD8 CAR-T cells can kill CD4+ targets without self-fratricide, but long-term CD4 depletion is dangerous (opportunistic infections, like advanced HIV)."
+    },
+    {
+      "gene": "CD8A",
+      "uniprot": "P01732",
+      "scores": { "safety": 0.12, "efficacy": 0.48, "stability": 0.82, "logic_gate": 0.15 },
+      "tier": "non_specific_surface",
+      "source": "Preclinical only. No clinical CAR-T trials targeting CD8. T-cell biology: Gao & Bhatt, Frontiers in Immunology 2023.",
+      "notes": "CD8 alpha expressed on cytotoxic T cells and NK-T cells. CAR-T targeting CD8 would destroy the cytotoxic arm of adaptive immunity. Since most CAR-T cells are themselves CD8+ (the effector population), this creates a fratricide paradox. Would need CD4 CAR-T effectors only, severely limiting potency. No legitimate clinical rationale for CD8-targeted CAR-T."
+    },
+    {
+      "gene": "CD34",
+      "uniprot": "P28906",
+      "scores": { "safety": 0.08, "efficacy": 0.45, "stability": 0.75, "logic_gate": 0.10 },
+      "tier": "non_specific_surface",
+      "source": "Preclinical concept only. CD34 biology: Sidney et al., Stem Cells 2014. AML uses CD34 (but most target CD33/CD123 instead due to CD34 risk).",
+      "notes": "Hematopoietic stem cell marker. Targeting CD34 would ablate bone marrow stem cells — equivalent to myeloablative conditioning without rescue. Fatal pancytopenia unless followed by stem cell transplant. Some AML blasts are CD34+, but CD33 and CD123 are preferred targets (more tumor-restricted). CD34 also expressed on vascular endothelium. Fundamentally too dangerous for CAR-T."
+    }
+  ]
+}
